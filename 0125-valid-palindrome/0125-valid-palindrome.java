@@ -1,31 +1,29 @@
 class Solution {
-    public char toLower(char ch3){
-        if((ch3 >= 'A' && ch3 <= 'Z')){
-            ch3 = (char)(ch3 + 32);
-        }
-        return ch3;
-    }
+    // public boolean helper(String s){
+
+    // }
     public boolean isPalindrome(String s) {
-        // String satya = s;
-        int len = s.length();
+        int n = s.length();
         int left = 0;
-        int right = len - 1;
+        int right = n - 1;
         while(left < right){
-            char leftCh = s.charAt(left);
-            char rightCh = s.charAt(right);
-            if(!((leftCh >= 'A' && leftCh <= 'Z') || (leftCh >= 'a' && leftCh <= 'z') || (leftCh >= '0' && leftCh <= '9'))){
+            char ch1 = s.charAt(left);
+            char ch2 = s.charAt(right);
+            if(!((ch1 >= 'A' && ch1 <= 'Z') || (ch1 >= 'a' && ch1 <= 'z') || (ch1 >= '0' && ch1 <= '9'))){
                 left++;
                 continue;
             }
-            if(!((rightCh >= 'A' && rightCh <= 'Z') || (rightCh >= 'a' && rightCh <= 'z') || (rightCh >= '0' && rightCh <= '9'))){
+            if(!((ch2 >= 'A' && ch2 <= 'Z') || (ch2 >= 'a' && ch2 <= 'z') || (ch2 >= '0' && ch2 <= '9'))){
                 right--;
                 continue;
             }
-            if(toLower(leftCh) != toLower(rightCh)){
+            if(Character.toLowerCase(ch1) != Character.toLowerCase(ch2)){
                 return false;
             }
-            left++;
-            right--;
+            // else{
+                left++;
+                right--;
+            // }
         }
         return true;
     }
